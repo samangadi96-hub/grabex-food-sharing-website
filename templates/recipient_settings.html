@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Recipient Settings</title>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='recipient.css') }}">
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+  <!-- SIDEBAR -->
+
+  <aside class="sidebar">
+
+    <a href="/" class="logo">
+      Grab<span>Ex</span>
+    </a>
+
+    <div class="nav-section">
+      Menu
+    </div>
+
+    <a class="nav-item" href="/recipient">
+      🍱 Browse Food
+    </a>
+
+    <a class="nav-item" href="/recipient/requests">
+      📋 My Requests
+    </a>
+
+    <a class="nav-item active" href="/recipient/settings">
+      ⚙️ Settings
+    </a>
+
+    <div class="sidebar-footer">
+
+      <a href="/logout" class="logout">
+        🚪 Sign Out
+      </a>
+
+    </div>
+
+  </aside>
+
+  <!-- MAIN -->
+
+  <main class="main">
+
+    <div class="page-title">
+      Account Settings
+    </div>
+
+    <div class="page-sub">
+      Manage your GrabEx recipient profile and preferences.
+    </div>
+
+    <!-- SETTINGS CARD -->
+
+    <div class="listing-card" style="max-width:1000px;">
+
+      <div style="
+        display:flex;
+        align-items:center;
+        gap:1.2rem;
+        margin-bottom:2rem;
+      ">
+
+        <div style="
+          width:80px;
+          height:80px;
+          border-radius:50%;
+          background:#d8bc82;
+          display:flex;
+          align-items:center;
+          justify-content:center;
+          color:white;
+          font-size:2rem;
+          font-weight:700;
+        ">
+          {{ user.name[0] }}
+        </div>
+
+        <div>
+
+          <h2 style="font-size:2rem;">
+            {{ user.name }}
+          </h2>
+
+          <p style="color:#8f7a67;">
+            Recipient Account
+          </p>
+
+        </div>
+
+      </div>
+
+      <form action="/recipient/settings/save" method="POST">
+
+        <div class="detail-row">
+          <span>Full Name</span>
+
+          <input
+            type="text"
+            name="name"
+            value="{{ user.name }}"
+            style="
+              padding:0.9rem;
+              width:320px;
+              border-radius:14px;
+              border:1px solid #ddd;
+            "
+          >
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="detail-row">
+          <span>Email Address</span>
+
+          <input
+            type="email"
+            value="{{ user.email }}"
+            disabled
+            style="
+              padding:0.9rem;
+              width:320px;
+              border-radius:14px;
+              border:1px solid #ddd;
+              background:#eee;
+            "
+          >
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="detail-row">
+          <span>Phone Number</span>
+
+          <input
+            type="text"
+            name="phone"
+            value="{{ user.phone }}"
+            style="
+              padding:0.9rem;
+              width:320px;
+              border-radius:14px;
+              border:1px solid #ddd;
+            "
+          >
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="detail-row">
+          <span>Area</span>
+
+          <input
+            type="text"
+            name="area"
+            value="{{ user.area }}"
+            style="
+              padding:0.9rem;
+              width:320px;
+              border-radius:14px;
+              border:1px solid #ddd;
+            "
+          >
+        </div>
+
+        <div class="divider"></div>
+
+        <button type="submit" class="request-btn" style="
+          width:220px;
+          border:none;
+          cursor:pointer;
+          margin-top:1rem;
+        ">
+          Save Changes
+        </button>
+
+      </form>
+
+    </div>
+
+  </main>
+
+</body>
+</html>

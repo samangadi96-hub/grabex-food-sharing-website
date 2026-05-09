@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Impact — GrabEx</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    :root{
+      --sidebar-w:240px;
+      --cream:#f6fbf7;
+      --green:#173f35;
+      --gold:#c8a96b;
+      --text:#1f2f2b;
+      --light:#6f847b;
+      --border:rgba(0,0,0,0.08);
+    }
+
+    body{
+      font-family:'DM Sans',sans-serif;
+      background:var(--cream);
+      color:var(--text);
+    }
+
+    .sidebar{
+      width:var(--sidebar-w);
+      background:linear-gradient(180deg,#173f35,#102922);
+      position:fixed;
+      top:0;
+      left:0;
+      bottom:0;
+      padding:2rem 1.4rem;
+    }
+
+    .logo{
+      font-family:'Playfair Display',serif;
+      font-size:2rem;
+      font-weight:900;
+      color:#e8c27a;
+      text-decoration:none;
+      display:block;
+      margin-bottom:2rem;
+    }
+
+    .nav-item{
+      display:block;
+      text-decoration:none;
+      color:rgba(255,255,255,0.7);
+      padding:0.9rem 1rem;
+      border-radius:14px;
+      margin-bottom:0.5rem;
+    }
+
+    .nav-item.active,
+    .nav-item:hover{
+      background:rgba(255,255,255,0.1);
+      color:white;
+    }
+
+    .main{
+      margin-left:var(--sidebar-w);
+      padding:3rem;
+    }
+
+    .title{
+      font-family:'Playfair Display',serif;
+      font-size:4rem;
+      margin-bottom:0.5rem;
+    }
+
+    .subtitle{
+      color:var(--light);
+      margin-bottom:2.5rem;
+    }
+
+    .impact-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+      gap:1.5rem;
+    }
+
+    .impact-card{
+      background:white;
+      border-radius:28px;
+      padding:2rem;
+      border:1px solid var(--border);
+    }
+
+    .impact-number{
+      font-size:3rem;
+      font-weight:800;
+      color:var(--gold);
+      margin-bottom:0.7rem;
+    }
+
+    .impact-label{
+      font-size:1rem;
+      color:var(--light);
+    }
+
+    .hero-card{
+      background:white;
+      border-radius:32px;
+      padding:2.5rem;
+      margin-bottom:2rem;
+      border:1px solid var(--border);
+    }
+
+    .hero-title{
+      font-size:2rem;
+      font-weight:700;
+      margin-bottom:1rem;
+    }
+
+    .hero-text{
+      color:var(--light);
+      line-height:1.7;
+      font-size:1rem;
+    }
+
+  </style>
+</head>
+<body>
+
+  <aside class="sidebar">
+
+    <a href="/donor" class="logo">
+      GrabEx
+    </a>
+
+    <a href="/donor" class="nav-item">
+      📋 My Listings
+    </a>
+
+    <a href="/donor/impact" class="nav-item active">
+      📊 Impact
+    </a>
+
+    <a href="/logout" class="nav-item">
+      🚪 Logout
+    </a>
+
+  </aside>
+
+  <main class="main">
+
+    <div class="title">
+      Your Impact
+    </div>
+
+    <div class="subtitle">
+      See how your food donations are helping the community.
+    </div>
+
+    <div class="hero-card">
+
+      <div class="hero-title">
+        🌱 Thank you for reducing food waste.
+      </div>
+
+      <div class="hero-text">
+        Every listing you create helps reduce hunger, save resources,
+        and connect surplus food with people who need it.
+      </div>
+
+    </div>
+
+    <div class="impact-grid">
+
+      <div class="impact-card">
+        <div class="impact-number">
+          {{ total_listings }}
+        </div>
+        <div class="impact-label">
+          Total Listings
+        </div>
+      </div>
+
+      <div class="impact-card">
+        <div class="impact-number">
+          {{ delivered }}
+        </div>
+        <div class="impact-label">
+          Delivered Meals
+        </div>
+      </div>
+
+      <div class="impact-card">
+        <div class="impact-number">
+          {{ requested }}
+        </div>
+        <div class="impact-label">
+          Pending Requests
+        </div>
+      </div>
+
+      <div class="impact-card">
+        <div class="impact-number">
+          {{ available }}
+        </div>
+        <div class="impact-label">
+          Active Listings
+        </div>
+      </div>
+
+      <div class="impact-card">
+        <div class="impact-number">
+          {{ total_servings }}+
+        </div>
+        <div class="impact-label">
+          Estimated Servings Shared
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+</body>
+</html>

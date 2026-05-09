@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Donor Settings — GrabEx</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    :root{
+
+      --sidebar-w:240px;
+
+      --cream:#f6fbf7;
+
+      --green:#173f35;
+
+      --gold:#c8a96b;
+
+      --text:#1f2f2b;
+
+      --light:#70867d;
+
+      --border:rgba(0,0,0,0.08);
+    }
+
+    body{
+      font-family:'DM Sans',sans-serif;
+      background:var(--cream);
+      color:var(--text);
+    }
+
+    /* SIDEBAR */
+
+    .sidebar{
+
+      width:var(--sidebar-w);
+
+      background:linear-gradient(
+        180deg,
+        #173f35,
+        #102922
+      );
+
+      position:fixed;
+
+      top:0;
+      left:0;
+      bottom:0;
+
+      padding:2rem 1.4rem;
+    }
+
+    .logo{
+
+      font-family:'Playfair Display',serif;
+
+      font-size:2rem;
+
+      font-weight:900;
+
+      color:#e8c27a;
+
+      text-decoration:none;
+
+      display:block;
+
+      margin-bottom:2rem;
+    }
+
+    .nav-item{
+
+      display:block;
+
+      text-decoration:none;
+
+      color:rgba(255,255,255,0.72);
+
+      padding:0.9rem 1rem;
+
+      border-radius:14px;
+
+      margin-bottom:0.5rem;
+
+      transition:0.2s ease;
+    }
+
+    .nav-item:hover,
+    .nav-item.active{
+
+      background:rgba(255,255,255,0.1);
+
+      color:white;
+    }
+
+    /* MAIN */
+
+    .main{
+
+      margin-left:var(--sidebar-w);
+
+      padding:3rem;
+    }
+
+    .title{
+
+      font-family:'Playfair Display',serif;
+
+      font-size:4rem;
+
+      margin-bottom:0.5rem;
+    }
+
+    .subtitle{
+
+      color:var(--light);
+
+      margin-bottom:2rem;
+    }
+
+    /* SETTINGS CARD */
+
+    .settings-card{
+
+      background:white;
+
+      border-radius:30px;
+
+      padding:2.5rem;
+
+      border:1px solid var(--border);
+
+      max-width:900px;
+    }
+
+    .section-title{
+
+      font-size:2rem;
+
+      font-weight:700;
+
+      margin-bottom:2rem;
+    }
+
+    .form-group{
+
+      margin-bottom:1.5rem;
+    }
+
+    .form-group label{
+
+      display:block;
+
+      margin-bottom:0.6rem;
+
+      font-size:0.85rem;
+
+      font-weight:700;
+
+      text-transform:uppercase;
+
+      color:#35554a;
+    }
+
+    .form-group input{
+
+      width:100%;
+
+      border:1px solid #dde7e2;
+
+      background:#f7faf8;
+
+      border-radius:16px;
+
+      padding:1rem;
+
+      font-size:1rem;
+
+      outline:none;
+    }
+
+    .form-group input:focus{
+
+      border-color:#8dad9f;
+
+      background:white;
+    }
+
+    /* BUTTONS */
+
+    .btn-row{
+
+      display:flex;
+
+      gap:1rem;
+
+      margin-top:2rem;
+    }
+
+    .btn{
+
+      border:none;
+
+      padding:1rem 1.6rem;
+
+      border-radius:16px;
+
+      font-size:1rem;
+
+      font-weight:700;
+
+      cursor:pointer;
+
+      transition:0.2s ease;
+    }
+
+    .edit-btn{
+
+      background:#ece5d7;
+
+      color:#5e4a2e;
+    }
+
+    .edit-btn:hover{
+      background:#e2d6bd;
+    }
+
+    .save-btn{
+
+      background:#d4a144;
+
+      color:white;
+    }
+
+    .save-btn:hover{
+      background:#bc8f39;
+    }
+
+    .save-btn:disabled{
+      opacity:0.5;
+      cursor:not-allowed;
+    }
+
+    @media(max-width:900px){
+
+      .sidebar{
+        display:none;
+      }
+
+      .main{
+        margin-left:0;
+        padding:1.5rem;
+      }
+
+      .title{
+        font-size:3rem;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- SIDEBAR -->
+
+  <aside class="sidebar">
+
+    <a href="/donor" class="logo">
+      GrabEx
+    </a>
+
+    <a href="/donor" class="nav-item">
+      📋 My Listings
+    </a>
+
+    <a href="/donor/impact" class="nav-item">
+      📊 Impact
+    </a>
+
+    <a href="/donor/settings" class="nav-item active">
+      ⚙️ Settings
+    </a>
+
+    <a href="/logout" class="nav-item">
+      🚪 Logout
+    </a>
+
+  </aside>
+
+  <!-- MAIN -->
+
+  <main class="main">
+
+    <div class="title">
+      Settings
+    </div>
+
+    <div class="subtitle">
+      Manage your donor account and organisation details.
+    </div>
+
+    <div class="settings-card">
+
+      <div class="section-title">
+        Donor Profile
+      </div>
+
+      <form action="/donor/settings/save" method="POST">
+
+        <div class="form-group">
+
+          <label>Full Name</label>
+
+          <input
+            type="text"
+            name="name"
+            value="{{ user.name }}"
+            class="editable"
+            readonly
+          >
+
+        </div>
+
+        <div class="form-group">
+
+          <label>Email Address</label>
+
+          <input
+            type="email"
+            value="{{ user.email }}"
+            readonly
+          >
+
+        </div>
+
+        <div class="form-group">
+
+          <label>Phone Number</label>
+
+          <input
+            type="text"
+            name="phone"
+            value="{{ user.phone }}"
+            class="editable"
+            readonly
+          >
+
+        </div>
+
+        <div class="form-group">
+
+          <label>Organisation</label>
+
+          <input
+            type="text"
+            name="org_name"
+            value="{{ user.org_name }}"
+            class="editable"
+            readonly
+          >
+
+        </div>
+
+        <div class="form-group">
+
+          <label>Area</label>
+
+          <input
+            type="text"
+            name="area"
+            value="{{ user.area }}"
+            class="editable"
+            readonly
+          >
+
+        </div>
+
+        <div class="btn-row">
+
+          <button
+            type="button"
+            class="btn edit-btn"
+            onclick="enableEdit()"
+          >
+            Edit Profile
+          </button>
+
+          <button
+            type="submit"
+            class="btn save-btn"
+            id="saveBtn"
+            disabled
+          >
+            Save Changes
+          </button>
+
+        </div>
+
+      </form>
+
+    </div>
+
+  </main>
+
+  <script>
+
+    function enableEdit(){
+
+      const fields =
+      document.querySelectorAll('.editable')
+
+      fields.forEach(field => {
+        field.removeAttribute('readonly')
+      })
+
+      document
+      .getElementById('saveBtn')
+      .disabled = false
+    }
+
+  </script>
+
+</body>
+</html>

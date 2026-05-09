@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Partner Dashboard — GrabEx</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --sidebar-w: 240px;
+
+      --cream: #f6fbf7;
+      --orange: #e39709;
+      --orange-light: #e3863f;
+      --green: #146e46;
+      --green-light: #e1a862;
+      --text-dark: #1f3a2e;
+      --text-mid: #3d5a4b;
+      --text-light: #6b8f7a;
+      --white: #ffffff;
+      --border: rgba(61, 90, 75, 0.12);
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text-dark);
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* SIDEBAR */
+
+    .sidebar {
+      width: var(--sidebar-w);
+      background: #0a1628;
+      padding: 2rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      z-index: 10;
+      overflow: hidden;
+    }
+
+    .sidebar::before {
+      content: '';
+      position: absolute;
+      bottom: -20%;
+      left: -30%;
+      width: 80%;
+      height: 50%;
+      background: radial-gradient(circle, rgba(232,98,26,0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: var(--orange);
+      text-decoration: none;
+      margin-bottom: 2.5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .logo span {
+      color: rgba(255,255,255,0.35);
+    }
+
+    /* CREDIT BOX */
+
+    .credit-widget {
+      background: linear-gradient(135deg, var(--orange) 0%, #c1440e 100%);
+      border-radius: 18px;
+      padding: 1.3rem;
+      margin-bottom: 1.7rem;
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .credit-widget::before {
+      content: '';
+      position: absolute;
+      top: -40%;
+      right: -20%;
+      width: 80%;
+      height: 150%;
+      background: rgba(255,255,255,0.07);
+      border-radius: 50%;
+    }
+
+    .credit-label {
+      font-size: 0.68rem;
+      color: rgba(255,255,255,0.7);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 600;
+      position: relative;
+    }
+
+    .credit-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.1rem;
+      font-weight: 700;
+      color: white;
+      position: relative;
+      margin-top: 0.3rem;
+    }
+
+    .credit-sub {
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.65);
+      margin-top: 0.2rem;
+      position: relative;
+    }
+
+    /* NAVIGATION */
+
+    .nav-section {
+      font-size: 0.68rem;
+      color: rgba(255,255,255,0.3);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.7rem;
+      margin-top: 1rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      padding: 0.8rem 0.9rem;
+      border-radius: 12px;
+      color: rgba(255,255,255,0.55);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: all 0.2s ease;
+      margin-bottom: 0.25rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .nav-item:hover,
+    .nav-item.active {
+      background: rgba(255,255,255,0.08);
+      color: white;
+    }
+
+    .nav-item.active {
+      color: var(--orange);
+    }
+
+    /* REWARDS */
+
+    .rewards-mini {
+      margin-top: 1rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .reward-row {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      padding: 0.7rem 0.8rem;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.06);
+      margin-bottom: 0.45rem;
+      color: rgba(255,255,255,0.55);
+      font-size: 0.8rem;
+    }
+
+    .reward-pts {
+      margin-left: auto;
+      color: var(--orange);
+      font-weight: 700;
+      font-size: 0.75rem;
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .logout {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      color: rgba(255,255,255,0.35);
+      text-decoration: none;
+      padding: 0.8rem;
+      border-radius: 12px;
+      transition: all 0.2s;
+    }
+
+    .logout:hover {
+      background: rgba(255,255,255,0.07);
+      color: white;
+    }
+
+    /* MAIN */
+
+    .main {
+      margin-left: var(--sidebar-w);
+      flex: 1;
+      padding: 2.5rem 3rem;
+      width: calc(100% - var(--sidebar-w));
+    }
+
+    .page-header {
+      margin-bottom: 2rem;
+    }
+
+    .page-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+
+    .page-sub {
+      color: var(--text-light);
+      font-size: 0.92rem;
+      margin-top: 0.35rem;
+    }
+
+    /* STATS */
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .stat-card {
+      background: white;
+      border-radius: 18px;
+      padding: 1.4rem;
+      border: 1px solid var(--border);
+    }
+
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--orange);
+    }
+
+    .stat-label {
+      margin-top: 0.3rem;
+      font-size: 0.8rem;
+      color: var(--text-light);
+    }
+
+    /* PICKUPS */
+
+    .section-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-light);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 1rem;
+    }
+
+    .pickup-card {
+      background: white;
+      border-radius: 20px;
+      padding: 1.5rem;
+      border: 1px solid var(--border);
+      margin-bottom: 1rem;
+
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .pickup-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .pickup-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      color: var(--text-light);
+      font-size: 0.85rem;
+    }
+
+    .pickup-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      align-items: flex-end;
+    }
+
+    .btn {
+      padding: 0.7rem 1.2rem;
+      border-radius: 12px;
+      text-decoration: none;
+      color: white;
+      font-weight: 600;
+      font-size: 0.82rem;
+      transition: 0.2s ease;
+    }
+
+    .btn-accept {
+      background: var(--orange);
+    }
+
+    .btn-deliver {
+      background: var(--green);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .credits-earned {
+      font-size: 0.74rem;
+      color: var(--orange);
+      font-weight: 700;
+    }
+
+    /* EMPTY STATE */
+
+    .empty-state {
+      text-align: center;
+      padding: 6rem 2rem;
+      color: var(--text-light);
+    }
+
+    .empty-icon {
+      font-size: 3.5rem;
+      margin-bottom: 1rem;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 900px) {
+
+      .sidebar {
+        display: none;
+      }
+
+      .main {
+        margin-left: 0;
+        width: 100%;
+        padding: 1.5rem;
+      }
+
+      .stats-row {
+        grid-template-columns: 1fr;
+      }
+
+      .pickup-card {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .pickup-actions {
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- SIDEBAR -->
+
+  <aside class="sidebar">
+
+    <a href="/" class="logo">Grab<span>Ex</span></a>
+
+    <div class="credit-widget">
+      <div class="credit-label">Your Credits</div>
+      <div class="credit-num">
+        {{ session.credits if session.credits else 0 }} pts
+      </div>
+      <div class="credit-sub">+25 pts per delivery</div>
+    </div>
+
+    <div class="nav-section">Menu</div>
+
+    <a class="nav-item active" href="/partner">🛵 Pickups</a>
+
+    <a class="nav-item" href="/partner/deliveries">📜 My Deliveries</a>
+
+    <a class="nav-item" href="/partner/rewards">🎁 Redeem Rewards</a>
+
+
+    <div class="sidebar-footer">
+      <a href="/logout" class="logout">🚪 Sign Out</a>
+    </div>
+
+  </aside>
+
+  <!-- MAIN -->
+
+  <main class="main">
+
+    <div class="page-header">
+      <div class="page-title">Available Pickups</div>
+      <div class="page-sub">
+        Accept a delivery on your way — earn 25 credits per drop.
+      </div>
+    </div>
+
+    <!-- STATS -->
+
+    <div class="stats-row">
+
+      <div class="stat-card">
+        <div class="stat-num">{{ listings|length }}</div>
+        <div class="stat-label">Pickups Available</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-num">
+          {{ session.credits if session.credits else 0 }}
+        </div>
+        <div class="stat-label">Credits Earned</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-num">
+          {{ (session.credits / 25)|int if session.credits else 0 }}
+        </div>
+        <div class="stat-label">Deliveries Made</div>
+      </div>
+
+    </div>
+
+    <!-- PICKUPS -->
+
+    <div class="section-label">
+      Requested Pickups Waiting for You
+    </div>
+
+    {% if listings %}
+
+      {% for item in listings %}
+
+      <div class="pickup-card">
+
+        <div>
+
+          <div class="pickup-name">
+            {{ item.food_name }}
+          </div>
+
+          <div class="pickup-meta">
+            <span>📦 {{ item.quantity }} servings</span>
+            <span>📍 From {{ item.donor }}</span>
+            <span>⏰ Pickup by {{ item.pickup_by }}</span>
+          </div>
+
+        </div>
+
+        <div class="pickup-actions">
+
+          {% if item.status == 'requested' %}
+
+            <a href="/partner/accept/{{ item.id }}"
+               class="btn btn-accept">
+              Accept Pickup →
+            </a>
+
+          {% elif item.status == 'accepted' %}
+
+            <a href="/partner/deliver/{{ item.id }}"
+               class="btn btn-deliver">
+              Mark Delivered ✓
+            </a>
+
+          {% endif %}
+
+          <span class="credits-earned">
+            ⭐ +25 credits on delivery
+          </span>
+
+        </div>
+
+      </div>
+
+      {% endfor %}
+
+    {% else %}
+
+      <div class="empty-state">
+        <div class="empty-icon">🛵</div>
+
+        <p>
+          No pickups right now.<br>
+          Check back soon — new listings appear throughout the day!
+        </p>
+      </div>
+
+    {% endif %}
+
+  </main>
+
+</body>
+</html>
